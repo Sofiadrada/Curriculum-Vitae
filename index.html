@@ -1,1 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CV — Sofía Garzón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#7B6FE0;
+  --coral-light:#9B8AFE;
+  --coral-pale:#D8D3F0;
+  --dark:#333333;
+  --dark2:#332F5C;
+  --mid:#555555;
+  --gray:#777777;
+  --light:#F3F1FA;
+  --white:#fff;
+}
 
+body{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--dark);
+  background:#e8e5f0;
+  line-height:1.5;
+  font-weight:400;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.cv-page{
+  max-width:800px;
+  margin:40px auto;
+  background:var(--white);
+  padding:44px 48px;
+  box-shadow:0 4px 40px rgba(0,0,0,.1);
+  position:relative;
+}
+.cv-page::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity:.35;
+  pointer-events:none;
+  z-index:0;
+}
+.cv-page>*{position:relative;z-index:1}
+
+.cv-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding-bottom:20px;
+  border-bottom:3px solid var(--coral);
+  margin-bottom:24px;
+}
+.cv-name{
+  font-size:2.6rem;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  text-transform:uppercase;
+  line-height:1;
+  margin-bottom:6px;
+}
+.cv-role{
+  font-size:.82rem;
+  font-weight:400;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--gray);
+  line-height:1.4;
+  font-style:normal;
+}
+.cv-contact{
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex-shrink:0;
+}
+.cv-contact a,.cv-contact span{
+  font-size:.8rem;
+  color:var(--mid);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+.cv-contact a:hover{color:var(--coral)}
+.cv-contact svg{width:14px;height:14px;flex-shrink:0;stroke:var(--coral)}
+
+.cv-about{
+  background:var(--light);
+  padding:16px 20px;
+  border-radius:8px;
+  margin-bottom:22px;
+}
+.cv-about h2{
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:8px;
+}
+.cv-about p{
+  font-size:.85rem;
+  color:var(--mid);
+  line-height:1.5;
+  font-style:normal;
+}
+
+.cv-body{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:28px;
+}
+
+.cv-sidebar h2{
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:12px;
+  padding-bottom:6px;
+  border-bottom:1.5px solid var(--coral-pale);
+}
+.cv-sidebar section{margin-bottom:22px}
+
+.edu-item{margin-bottom:12px}
+.edu-title{font-size:.88rem;font-weight:600;color:var(--dark);line-height:1.3}
+.edu-inst{font-size:.75rem;color:var(--gray);margin-top:1px}
+.edu-year{font-size:.72rem;color:var(--coral);margin-top:1px}
+
+.skill-list{list-style:none;padding:0}
+.skill-list li{
+  font-size:.85rem;
+  color:var(--mid);
+  padding:4px 0;
+  line-height:1.5;
+  border-bottom:1px solid rgba(0,0,0,.04);
+}
+.skill-list li:last-child{border-bottom:none}
+
+.lang-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:3px 0;
+}
+.lang-name{font-size:.82rem;color:var(--dark)}
+.lang-level{font-size:.72rem;color:var(--gray);letter-spacing:0.05em;text-transform:uppercase}
+
+.cv-main h2{
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:16px;
+  padding-bottom:6px;
+  border-bottom:1.5px solid var(--coral-pale);
+}
+
+.exp-item{margin-bottom:20px}
+.exp-item:last-child{margin-bottom:0}
+.exp-title-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:2px;
+}
+.exp-proj{font-size:1rem;font-weight:600;color:var(--dark)}
+.exp-proj em{font-style:normal;color:var(--coral)}
+.exp-company{font-size:.75rem;color:var(--gray);margin-bottom:4px}
+.exp-summary{font-size:.88rem;color:var(--mid);line-height:1.6;margin-bottom:8px}
+.exp-highlights{list-style:none;padding:0}
+.exp-highlights li{
+  font-size:.85rem;
+  color:var(--mid);
+  line-height:1.5;
+  padding-left:14px;
+  position:relative;
+  margin-bottom:3px;
+}
+.exp-highlights li::before{
+  content:'·';
+  position:absolute;
+  left:0;
+  color:var(--coral);
+  font-weight:700;
+}
+
+.cv-portfolio{
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1.5px solid var(--coral-pale);
+}
+.cv-portfolio h2{
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:8px;
+}
+.cv-portfolio p{font-size:.8rem;color:var(--mid);margin-bottom:8px}
+.cv-portfolio a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  color:var(--coral);
+  text-decoration:none;
+  padding:8px 16px;
+  border:1.5px solid var(--coral-pale);
+  border-radius:6px;
+  transition:all .2s;
+}
+.cv-portfolio a:hover{
+  background:var(--coral);
+  color:var(--white);
+  border-color:var(--coral);
+}
+.cv-portfolio svg{width:14px;height:14px}
+
+.cv-refs{
+  margin-top:8px;
+  font-size:.75rem;
+  color:var(--gray);
+  font-style:normal;
+}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:none}
+  .cv-page{
+    box-shadow:none;
+    margin:0;
+    padding:32px 40px;
+    max-width:none;
+  }
+  .cv-portfolio a{border:1px solid var(--coral)}
+  a{color:var(--coral) !important}
+}
+
+@media(max-width:640px){
+  .cv-page{margin:0;padding:28px 20px}
+  .cv-header{flex-direction:column;gap:16px}
+  .cv-contact{text-align:left}
+  .cv-contact a,.cv-contact span{justify-content:flex-start}
+  .cv-body{grid-template-columns:1fr;gap:24px}
+  .cv-name{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<div class="cv-page">
+
+  <header class="cv-header">
+    <div>
+      <h1 class="cv-name">Sofía Garzón</h1>
+      <p class="cv-role">Comunicaciones y Atención al Cliente · Call Center</p>
+    </div>
+    <div class="cv-contact">
+      <a href="mailto:sofidrada@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+        sofidrada@gmail.com
+      </a>
+      <a href="https://wa.me/543876322115">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +54 387 632-2115
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Colombia / Argentina
+      </span>
+    </div>
+  </header>
+
+  <div class="cv-about">
+    <h2>Perfil profesional</h2>
+    <p>Profesional en comunicación, con nivel de inglés intermedio y experiencia en marketing, producción audiovisual y comunicación intercultural, adquirida trabajando con organizaciones internacionales y medios de comunicación. Hábil en comunicación verbal y escrita clara, escucha activa y coordinación con equipos y comunidades diversas. Adaptable, organizada y comprometida con ofrecer una experiencia positiva y respetuosa en cada interacción.</p>
+  </div>
+
+  <div class="cv-body">
+
+    <aside class="cv-sidebar">
+      <section>
+        <h2>Educación</h2>
+        <div class="edu-item">
+          <div class="edu-title">Licenciatura en Cine y Medios Audiovisuales</div>
+          <div class="edu-inst">Universidad Nacional de Córdoba</div>
+          <div class="edu-year">2024 — en curso</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Cine Documental Comunitario</div>
+          <div class="edu-inst">ENERC — Capacitación especializada</div>
+          <div class="edu-year">2022</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Habilidades</h2>
+        <ul class="skill-list">
+          <li>Comunicación verbal y escrita clara</li>
+          <li>Escucha activa · Comunicación intercultural</li>
+          <li>Estrategia de contenido · Comunicación de marca</li>
+          <li>Coordinación de equipos y proyectos</li>
+          <li>Meta Ads · Google Ads · Hootsuite</li>
+          <li>Premiere Pro · CapCut · Canva</li>
+          <li>Make · Zapier · ChatGPT · Notion AI</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Idiomas</h2>
+        <div class="lang-item">
+          <span class="lang-name">Español</span>
+          <span class="lang-level">Nativo</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Inglés</span>
+          <span class="lang-level">Básico</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Referencias</h2>
+        <p class="cv-refs">Disponible bajo consulta</p>
+      </section>
+    </aside>
+
+    <main class="cv-main">
+      <h2>Experiencia Profesional</h2>
+
+      <div class="exp-item">
+        <div class="exp-title-row">
+          <span class="exp-proj">«Donde el Sol Encuentra Hogar» — <em>Directora de Comunicación</em></span>
+        </div>
+        <div class="exp-company">SJM / Jesuitenweltweit · 2026 — Actualidad</div>
+        <p class="exp-summary">Documental sobre mujeres migrantes en Argentina y Uruguay. Estrategia de comunicación del proyecto, coordinación diaria con el equipo, entrevistas y escucha activa con la comunidad migrante, edición y consistencia del mensaje final.</p>
+        <ul class="exp-highlights">
+          <li>Lideré la estrategia de comunicación, asegurando mensajes claros, respetuosos y accesibles</li>
+          <li>Coordiné y me comuniqué a diario con un equipo multidisciplinario</li>
+          <li>Entrevisté y escuché activamente a la comunidad migrante, generando confianza</li>
+          <li>Edité y produje el contenido final, cuidando la consistencia del tono y del mensaje</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-title-row">
+          <span class="exp-proj">Telepacífico «Máscaras de Amor» — <em>Productora de Campo</em></span>
+        </div>
+        <div class="exp-company">Telepacífico · Colombia · 2025</div>
+        <p class="exp-summary">Serie de televisión para canal nacional colombiano. Comunicación y coordinación constante con el equipo del canal y gestión de la logística en terreno.</p>
+        <ul class="exp-highlights">
+          <li>Me comuniqué y coordiné con el equipo de un canal de televisión nacional</li>
+          <li>Gestioné la logística en terreno, con comunicación clara y constante</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-title-row">
+          <span class="exp-proj">«Infancias Migrantes: Voces en Movimiento» — <em>Directora de Comunicación</em></span>
+        </div>
+        <div class="exp-company">SJM / Jesuitenweltweit · Buenos Aires · 2024 — Actualidad</div>
+        <p class="exp-summary">Proyecto documental sobre infancias migrantes. Comunicación de temas sensibles con empatía, producción de contenido para redes y gestión de la comunicación de la campaña digital.</p>
+        <ul class="exp-highlights">
+          <li>Dirigí la comunicación audiovisual, transmitiendo temas sensibles con empatía y claridad</li>
+          <li>Produje contenido de formato corto y gestioné la comunicación de la campaña digital</li>
+          <li>Edité contenido documental, asegurando un mensaje accesible para audiencias generales</li>
+        </ul>
+      </div>
+
+      <div class="cv-portfolio">
+        <h2>Portafolios</h2>
+        <p>Podés ver mi trabajo y proyectos en el siguiente link</p>
+        <a href="https://sofiadrada.github.io/Portafolio/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          sofiadrada.github.io/Portafolio
+        </a>
+      </div>
+    </main>
+
+  </div>
+</div>
+</body>
+</html>
